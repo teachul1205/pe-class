@@ -1472,6 +1472,7 @@ body.hasnav{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 .sub-pick{display:grid;gap:8px;margin-top:12px}.sub-pick button{min-height:60px;text-align:left;font-weight:700;font-size:1.05rem}.sub-pick span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
 #sports .sport[data-open="quiz"]{grid-column:auto!important}
+.serve svg{width:34px;height:34px;flex:none}.serve{min-height:34px;font-size:.92rem}
 </style>
 
 <div class="app">
@@ -1737,6 +1738,33 @@ K.fixKit=(root,o)=>{
 K.fixClose=()=>{const p=K.$("fixPop");if(p){p.hidden=true;p._fix=null;}};
 /* data-fix 숫자 칸 HTML */
 K.fixN=(v,path,label,cls,max)=>'<span class="num fixn'+(cls?" "+cls:"")+'" role="button" tabindex="0" data-fix="'+path+'" data-fixl="'+K.esc(label)+'"'+(max!=null?' data-fixmax="'+max+'"':'')+' title="눌러서 고치기">'+v+'</span>';
+
+/* 서브·공격권 표시에 쓰는 종목별 공 그림 */
+K.BALL=(()=>{
+  const s='stroke="#26332b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"',n='fill="none" '+s,w=x=>'<svg viewBox="0 0 32 32" aria-hidden="true">'+x+'</svg>',c=(f,r)=>'<circle cx="16" cy="16" r="'+(r||13)+'" fill="'+f+'" '+s+'/>';
+  return{
+    /* 배구: 노랑·파랑 휘어진 줄무늬 */
+    volley:w(c("#ffd84a")+'<path d="M16 16C15 10 11 6 6 7.700A13 13 0 0 0 3.500 19.500C6 15.500 11 14.500 16 16Z" fill="#3f7fd6" '+s+'/><path d="M16 16C10.500 18.500 8.500 23.500 11 28A13 13 0 0 0 22.500 27.300C18 25 16 21 16 16Z" fill="#3f7fd6" '+s+'/><path d="M16 16C21 19.500 26 18.500 28.900 14.500A13 13 0 0 0 21 4C22 9 20.500 13.500 16 16Z" fill="#3f7fd6" '+s+'/>'),
+    /* 탁구: 라켓과 공 */
+    tt:w('<path d="M17.500 19.500l6 7" stroke="#26332b" stroke-width="6" stroke-linecap="round"/><path d="M18 20l5.300 6.200" stroke="#d9a566" stroke-width="3.400" stroke-linecap="round"/><ellipse cx="12.500" cy="13" rx="9.500" ry="9" transform="rotate(45 12.500 13)" fill="#e23b3b" '+s+'/><circle cx="26" cy="8" r="4.300" fill="#ffb23e" '+s+'/>'),
+    /* 배드민턴: 셔틀콕 */
+    bd:w('<g transform="rotate(40 16 16)"><path d="M12.300 20.500L6.500 4.500Q9 6 10.900 3.700Q13.500 5.600 16 3.300Q18.500 5.600 21.100 3.700Q23 6 25.500 4.500L19.700 20.500Z" fill="#fff" '+s+'/><path d="M13.700 20.300L10.900 4.200M16 20.300V3.800M18.300 20.300L21.100 4.200M9.200 12h13.600M10.900 16.200h10.200" fill="none" stroke="#26332b" stroke-width="1"/><path d="M12 20.300h8v3.700a4 4 0 0 1-8 0Z" fill="#e8b06a" '+s+'/><path d="M12 21.600h8" stroke="#d3202f" stroke-width="2"/></g>'),
+    /* 피클볼: 구멍 난 공 */
+    pb:w(c("#cbe84a")+[[16,16],[16,8.5],[16,23.5],[9.4,12.2],[22.6,12.2],[9.4,19.8],[22.6,19.8]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.900" fill="#3d4a12"/>').join("")),
+    /* 족구: 흰 바탕에 오각형 */
+    jokgu:w(c("#fff")+'<path d="M16 10.500l5.200 3.800-2 6.100h-6.400l-2-6.100Z" fill="#26332b"/><path d="M16 10.500V3.300M21.200 14.300l7-2.300M19.200 20.400l4.300 5.900M12.800 20.400l-4.300 5.900M10.800 14.300l-7-2.300" '+n+'/>'),
+    /* 보치아: 하얀 표적구 */
+    boccia:w(c("#fff",11)+'<path d="M8.200 13.500C11 9.500 14 8.200 18 8.600M23.800 18.500C21 22.500 18 23.800 14 23.400" fill="none" stroke="#a9b3ac" stroke-width="1.500" stroke-linecap="round"/>'),
+    /* 플래그 풋볼: 타원형 공 */
+    flag:w('<g transform="rotate(-35 16 16)"><path d="M2.500 16C7 7.500 25 7.500 29.500 16C25 24.500 7 24.500 2.500 16Z" fill="#a5572a" '+s+'/><path d="M8 10.900Q9.600 16 8 21.100M24 10.900Q22.400 16 24 21.100" fill="none" stroke="#fff" stroke-width="1.700"/><path d="M11.500 16h9M13 14v4M16 14v4M19 14v4" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g>'),
+    /* 넷볼: 흰 공에 색 줄 */
+    netball:w(c("#fff")+'<path d="M6.500 7.200C12 11 12 21 6.500 24.800A13 13 0 0 1 6.500 7.200ZM25.500 7.200C20 11 20 21 25.500 24.800A13 13 0 0 0 25.500 7.200Z" fill="#ef6a8d" '+s+'/><path d="M10.600 16h10.800M16 3v26" '+n+'/>'),
+    /* 츄크볼: 핸드볼 모양 공 */
+    tchouk:w(c("#7cc0f2")+'<path d="M3 16C9 12.500 23 12.500 29 16M16 3C12.500 9 12.500 23 16 29M7 6.700C11.500 11 20.500 11 25 6.700M7 25.300C11.500 21 20.500 21 25 25.300" '+n+'/>'),
+    /* 얼티밋: 원반 */
+    ult:w('<path d="M2.500 15.500C2.500 9.500 29.500 9.500 29.500 15.500C29.500 18 29 19.500 27.500 20.500C22 24 10 24 4.500 20.500C3 19.500 2.500 18 2.500 15.500Z" fill="#57cdb9" '+s+'/><ellipse cx="16" cy="15" rx="13.300" ry="4.600" fill="#8fe6d6" '+s+'/><ellipse cx="16" cy="14.600" rx="7" ry="2.100" fill="none" stroke="#26332b" stroke-width="1"/>')
+  };
+})();
 
 /* ================= 언어 설정 (영어 모드) =================
    pe-lang: "ko" | "en". 저장값이 없으면 브라우저 언어가 한국어가 아닐 때 영어로 시작한다.
@@ -5098,7 +5126,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0">
     <input class="tname" id="tname0" aria-label="팀 이름">
-    <div class="serve" id="serve0">${K.SERVE_SVG}<span id="servet0">서브</span></div>
+    <div class="serve" id="serve0">${K.BALL["volley"]}<span id="servet0">서브</span></div>
     <div class="score" id="score0">0</div>
     <div class="tmeta">
       <div class="stat"><div class="dots" id="sets0"></div><span>세트</span></div>
@@ -5131,7 +5159,7 @@ html:`
   </section>
   <section class="team" data-t="1">
     <input class="tname" id="tname1" aria-label="팀 이름">
-    <div class="serve" id="serve1">${K.SERVE_SVG}<span id="servet1">서브</span></div>
+    <div class="serve" id="serve1">${K.BALL["volley"]}<span id="servet1">서브</span></div>
     <div class="score" id="score1">0</div>
     <div class="tmeta">
       <div class="stat"><div class="dots" id="sets1"></div><span>세트</span></div>
@@ -5440,7 +5468,7 @@ ${D.team?'<div class="bdteam" id="bdTeam" hidden></div>':''}
   <section class="team" data-t="0">
     <input class="tname" id="tname0" aria-label="선수 또는 팀 이름">
     ${D.team?'<div class="tpl" id="tpl0" hidden></div>':''}
-    <div class="serve" id="serve0">${K.SERVE_SVG}<span id="servet0">서브</span></div>
+    <div class="serve" id="serve0">${K.BALL[D.kind]}<span id="servet0">서브</span></div>
     <div class="score" id="score0">0</div>
     <div class="tmeta"><div class="stat"><div class="dots" id="gm0"></div><span>이긴 게임</span></div></div>
     <div class="btnrow op"><button class="pt" type="button" data-pt="0" id="pt0">득점</button></div>
@@ -5464,7 +5492,7 @@ ${D.team?'<div class="bdteam" id="bdTeam" hidden></div>':''}
   <section class="team" data-t="1">
     <input class="tname" id="tname1" aria-label="선수 또는 팀 이름">
     ${D.team?'<div class="tpl" id="tpl1" hidden></div>':''}
-    <div class="serve" id="serve1">${K.SERVE_SVG}<span id="servet1">서브</span></div>
+    <div class="serve" id="serve1">${K.BALL[D.kind]}<span id="servet1">서브</span></div>
     <div class="score" id="score1">0</div>
     <div class="tmeta"><div class="stat"><div class="dots" id="gm1"></div><span>이긴 게임</span></div></div>
     <div class="btnrow op"><button class="pt" type="button" data-pt="1" id="pt1">득점</button></div>
@@ -7052,7 +7080,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0">
     <input class="tname" id="uname0" aria-label="팀 이름">
-    <div class="serve" id="upull0">${K.SERVE_SVG}<span>다음 풀</span></div>
+    <div class="serve" id="upull0">${K.BALL["ult"]}<span>다음 풀</span></div>
     <div class="score" id="uscore0">0</div>
     <div class="pills"><span class="pill" id="ubl0"></span></div>
     <div class="btnrow op"><button class="pt" type="button" data-ugoal="0">득점</button></div>
@@ -7070,7 +7098,7 @@ html:`
   </section>
   <section class="team" data-t="1">
     <input class="tname" id="uname1" aria-label="팀 이름">
-    <div class="serve" id="upull1">${K.SERVE_SVG}<span>다음 풀</span></div>
+    <div class="serve" id="upull1">${K.BALL["ult"]}<span>다음 풀</span></div>
     <div class="score" id="uscore1">0</div>
     <div class="pills"><span class="pill" id="ubl1"></span></div>
     <div class="btnrow op"><button class="pt" type="button" data-ugoal="1">득점</button></div>
@@ -7604,7 +7632,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0">
     <input class="tname" id="tname0" aria-label="팀 이름">
-    <div class="serve" id="tst0">${K.SERVE_SVG}<span>공격 시작</span></div>
+    <div class="serve" id="tst0">${K.BALL["tchouk"]}<span>공격 시작</span></div>
     <div class="score" id="tsc0">0</div>
     <div class="tmeta"><div class="stat"><b id="tca0">0</b><span>수비 캐치</span></div><div class="stat"><b id="tfo0">0</b><span>반칙 실점</span></div><div class="stat"><b id="tvi0">0</b><span>3-3-3·공 떨어짐</span></div></div>
     <div class="btnrow op"><button class="pt" type="button" data-tpt="0">득점 +1<small>리바운드가 코트에 떨어짐</small></button></div>
@@ -7630,7 +7658,7 @@ html:`
   </section>
   <section class="team" data-t="1">
     <input class="tname" id="tname1" aria-label="팀 이름">
-    <div class="serve" id="tst1">${K.SERVE_SVG}<span>공격 시작</span></div>
+    <div class="serve" id="tst1">${K.BALL["tchouk"]}<span>공격 시작</span></div>
     <div class="score" id="tsc1">0</div>
     <div class="tmeta"><div class="stat"><b id="tca1">0</b><span>수비 캐치</span></div><div class="stat"><b id="tfo1">0</b><span>반칙 실점</span></div><div class="stat"><b id="tvi1">0</b><span>3-3-3·공 떨어짐</span></div></div>
     <div class="btnrow op"><button class="pt" type="button" data-tpt="1">득점 +1<small>리바운드가 코트에 떨어짐</small></button></div>
@@ -7866,7 +7894,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0">
     <input class="tname" id="nname0" aria-label="팀 이름">
-    <div class="serve" id="ncp0">${K.SERVE_SVG}<span>센터 패스</span></div>
+    <div class="serve" id="ncp0">${K.BALL["netball"]}<span>센터 패스</span></div>
     <div class="score" id="nsc0">0</div>
     <div class="tmeta"><div class="stat"><b id="npct0">-</b><span>슈팅 성공률</span></div><div class="stat"><b id="nint0">0</b><span>가로채기</span></div></div>
     <div class="btnrow op"><button class="pt" type="button" data-ng="0:GS">GS 골<small id="ngs0"></small></button><button class="pt" type="button" data-ng="0:GA">GA 골<small id="nga0"></small></button></div>
@@ -7886,7 +7914,7 @@ html:`
   </section>
   <section class="team" data-t="1">
     <input class="tname" id="nname1" aria-label="팀 이름">
-    <div class="serve" id="ncp1">${K.SERVE_SVG}<span>센터 패스</span></div>
+    <div class="serve" id="ncp1">${K.BALL["netball"]}<span>센터 패스</span></div>
     <div class="score" id="nsc1">0</div>
     <div class="tmeta"><div class="stat"><b id="npct1">-</b><span>슈팅 성공률</span></div><div class="stat"><b id="nint1">0</b><span>가로채기</span></div></div>
     <div class="btnrow op"><button class="pt" type="button" data-ng="1:GS">GS 골<small id="ngs1"></small></button><button class="pt" type="button" data-ng="1:GA">GA 골<small id="nga1"></small></button></div>
@@ -9207,7 +9235,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0">
     <input class="tname" id="fname0" aria-label="팀 이름">
-    <div class="serve" id="fpos0">${K.SERVE_SVG}<span>공격 중</span></div>
+    <div class="serve" id="fpos0">${K.BALL["flag"]}<span>공격 중</span></div>
     <div class="score" id="fsc0">0</div>
     <div class="tmeta"><div class="stat"><b id="ftd0">0</b><span>터치다운</span></div><div class="stat"><b id="fint0">0</b><span>가로채기</span></div><div class="stat"><b id="ffl0">0</b><span>플래그 뽑기</span></div></div>
     <div class="btnrow op"><button class="small" type="button" data-fsafe="0">세이프티 +2</button><button class="small" type="button" data-fminus="0">점수 −1</button></div>
@@ -9226,7 +9254,7 @@ html:`
   </section>
   <section class="team" data-t="1">
     <input class="tname" id="fname1" aria-label="팀 이름">
-    <div class="serve" id="fpos1">${K.SERVE_SVG}<span>공격 중</span></div>
+    <div class="serve" id="fpos1">${K.BALL["flag"]}<span>공격 중</span></div>
     <div class="score" id="fsc1">0</div>
     <div class="tmeta"><div class="stat"><b id="ftd1">0</b><span>터치다운</span></div><div class="stat"><b id="fint1">0</b><span>가로채기</span></div><div class="stat"><b id="ffl1">0</b><span>플래그 뽑기</span></div></div>
     <div class="btnrow op"><button class="small" type="button" data-fsafe="1">세이프티 +2</button><button class="small" type="button" data-fminus="1">점수 −1</button></div>
@@ -9442,7 +9470,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0" style="--tc:#dc0000">
     <input class="tname" id="bname0" aria-label="빨강 이름">
-    <div class="serve" id="bjack0">${K.SERVE_SVG}<span>표적구</span></div>
+    <div class="serve" id="bjack0">${K.BALL["boccia"]}<span>표적구</span></div>
     <div class="score" id="bsc0">0</div>
     <div class="bc-balls" id="bballs0"></div>
     <div class="btnrow op"><button class="pt" type="button" data-bthrow="0">공 던짐<small id="bleft0"></small></button></div>
@@ -9457,7 +9485,7 @@ html:`
   </section>
   <section class="team" data-t="1" style="--tc:#0b62f0">
     <input class="tname" id="bname1" aria-label="파랑 이름">
-    <div class="serve" id="bjack1">${K.SERVE_SVG}<span>표적구</span></div>
+    <div class="serve" id="bjack1">${K.BALL["boccia"]}<span>표적구</span></div>
     <div class="score" id="bsc1">0</div>
     <div class="bc-balls" id="bballs1"></div>
     <div class="btnrow op"><button class="pt" type="button" data-bthrow="1">공 던짐<small id="bleft1"></small></button></div>
@@ -10143,7 +10171,7 @@ html:`
 <div class="board">
   <section class="team" data-t="0">
     <input class="tname" id="tname0" aria-label="팀 이름">
-    <div class="serve" id="srv0">${K.SERVE_SVG}<span>서브</span></div>
+    <div class="serve" id="srv0">${K.BALL["jokgu"]}<span>서브</span></div>
     <div class="score" id="score0">0</div>
     <div class="pills"><span class="pill" id="sets0"></span><span class="pill" id="flt0"></span></div>
     <div class="btnrow op"><button class="pt" type="button" data-pt="0">득점</button><button class="pt jg-two" type="button" data-two="0">+2</button></div>
@@ -10164,7 +10192,7 @@ html:`
   </section>
   <section class="team" data-t="1">
     <input class="tname" id="tname1" aria-label="팀 이름">
-    <div class="serve" id="srv1">${K.SERVE_SVG}<span>서브</span></div>
+    <div class="serve" id="srv1">${K.BALL["jokgu"]}<span>서브</span></div>
     <div class="score" id="score1">0</div>
     <div class="pills"><span class="pill" id="sets1"></span><span class="pill" id="flt1"></span></div>
     <div class="btnrow op"><button class="pt" type="button" data-pt="1">득점</button><button class="pt jg-two" type="button" data-two="1">+2</button></div>

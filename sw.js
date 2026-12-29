@@ -1,5 +1,5 @@
 // 오프라인 저장
-const C="yc-pe-11";
+const C="yc-pe-12";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","xlsx.full.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("yc-pe-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
